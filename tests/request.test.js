@@ -1,0 +1,9 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {onRequest} from "../functions/api/request.js";
+const body={company:"Vetreria Test",email:"t@example.test",intent:"trial",plan_id:"enterprise-v2",acknowledged:"on",billing:"yearly",website:""};
+const req=(data=body,origin="https://web.test")=>new Request("https://web.test/api/request",{method:"POST",headers:{"content-type":"application/json",origin},body:JSON.stringify(data)});
+test("forwards valid trial to the existing signup endpoint",async()=>{let called=0;const r=await onRequest({request:req(),fetcher:async(url,opts)=>{called++;assert.equal(url.href,"https://vetro-studio-3d.pages.dev/api/signup-request");assert.equal(opts.headers.Origin,"https://vetro-studio-3d.pages.dev");assert.equal(JSON.parse(opts.body).mode,"trial");assert.match(JSON.parse(opts.body).note,/annuale/);return Response.json({ok:true})}});assert.equal(r.status,200);assert.equal(called,1)});
+test("demo is marked as contact only",async()=>{const r=await onRequest({request:req({...body,intent:"demo"}),fetcher:async(url,opts)=>{const payload=JSON.parse(opts.body);assert.equal(payload.mode,"paid");assert.match(payload.note,/solo contatto, non attivare/);return Response.json({ok:true})}});assert.equal(r.status,200)});
+test("bad origin, invalid data and spam do not reach upstream",async()=>{const fetcher=()=>{throw Error("should not be called")};assert.equal((await onRequest({request:req(body,"https://other.test"),fetcher})).status,403);assert.equal((await onRequest({request:req({...body,plan_id:"bad"}),fetcher})).status,400);assert.equal((await onRequest({request:req({...body,website:"spam"}),fetcher})).status,400)});
+test("upstream failure is not reported as success",async()=>{assert.equal((await onRequest({request:req(),fetcher:async()=>Response.json({error:"failure"},{status:500})})).status,502)});
