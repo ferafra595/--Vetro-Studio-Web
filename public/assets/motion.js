@@ -4,17 +4,6 @@
   const qs = (s, root=document) => root.querySelector(s);
   const all = (s, root=document) => [...root.querySelectorAll(s)];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const ticker = qs(".motion-strip"), tickerButton = qs(".ticker-pause");
-  if (ticker && tickerButton) {
-    tickerButton.addEventListener("click", () => {
-      const paused = ticker.classList.toggle("is-paused");
-      tickerButton.setAttribute("aria-pressed", String(paused));
-      tickerButton.setAttribute("aria-label", paused ? "Riprendi lo scorrimento delle funzionalità" : "Ferma lo scorrimento delle funzionalità");
-      tickerButton.title = paused ? "Riprendi" : "Pausa";
-      tickerButton.firstElementChild.textContent = paused ? "▶" : "Ⅱ";
-    });
-  }
-
   const formatter = new Intl.NumberFormat("it-IT", {maximumFractionDigits:0});
   const counters = all("[data-count]");
   const playCounter = element => {
@@ -69,9 +58,9 @@
   const image = qs("#tour-image"), imageLink = qs("#tour-image-link");
   const title = qs("#tour-window-title"), description = qs("#tour-description");
   const featureLink = qs("#tour-feature-link"), position = qs("#tour-position");
-  const pause = qs("#tour-pause"), previous = qs("#tour-prev"), next = qs("#tour-next");
-  if (!options.length || !image || !title || !description || !featureLink || !imageLink || !position || !pause || !previous || !next) return;
-  let active = 0, timer = null, visible = false, hovered = false, focused = false, manualPause = false;
+  const previous = qs("#tour-prev"), next = qs("#tour-next");
+  if (!options.length || !image || !title || !description || !featureLink || !imageLink || !position || !previous || !next) return;
+  let active = 0, timer = null, visible = false, hovered = false, focused = false;
   const interval = 7000;
   let loaded = 0;
   function select(index, animate=true) {
@@ -100,23 +89,14 @@
   }
   function updatePlayback() {
     stop();
-    if (reduced.matches || manualPause || !visible || document.hidden || hovered || focused) return;
+    if (reduced.matches || !visible || document.hidden || hovered || focused) return;
     // Reset progress whenever the selected panel changes or playback resumes.
     tour.classList.add("is-playing");
     timer = setTimeout(() => { select(active+1); updatePlayback(); }, interval);
   }
   function manualSelect(index) {
     select(index);
-    // Keep the selected module visible until the user explicitly resumes autoplay.
-    manualPause = true;
-    updatePause();
     updatePlayback();
-  }
-  function updatePause() {
-    pause.setAttribute("aria-pressed", String(manualPause));
-    pause.setAttribute("aria-label", manualPause ? "Riprendi la presentazione automatica" : "Metti in pausa la presentazione automatica");
-    pause.title = manualPause ? "Riprendi" : "Pausa";
-    pause.firstElementChild.textContent = manualPause ? "▶" : "Ⅱ";
   }
   options.forEach((option,i) => {
     option.addEventListener("click",()=>manualSelect(i));
@@ -132,7 +112,6 @@
   });
   previous.addEventListener("click",()=>manualSelect(active-1));
   next.addEventListener("click",()=>manualSelect(active+1));
-  pause.addEventListener("click",()=>{manualPause=!manualPause;updatePause();updatePlayback()});
   tour.addEventListener("pointerenter",()=>{hovered=true;updatePlayback()});
   tour.addEventListener("pointerleave",()=>{hovered=false;updatePlayback()});
   tour.addEventListener("focusin",()=>{focused=true;updatePlayback()});

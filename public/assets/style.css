@@ -149,9 +149,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .ticker-group>a,.ticker-group>span{display:inline-flex;align-items:center;padding:11px 0;font-size:13px;font-weight:650;color:#315b54;white-space:nowrap}
 .ticker-group>a:hover{color:#0a8271}.ticker-group>i{width:5px;height:5px;background:#4ab8a3;border-radius:50%;flex:none}
 @keyframes vetro-ticker{to{transform:translateX(-50%)}}
-.motion-strip.is-paused .ticker-track,.motion-strip:hover .ticker-track{animation-play-state:paused}
-.motion-strip:focus-within .ticker-window{overflow-x:auto;mask-image:none;scrollbar-width:thin}
-.motion-strip:focus-within .ticker-track{animation:none}
+
+
+
 .ticker-pause{display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid #cfe2dc;background:#fff;border-radius:50%;color:#38675e;font-size:13px;font-weight:800}
 .ticker-pause:hover{background:#e2f1ed;border-color:#96cabe}
 .flow-timeline{position:relative;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;isolation:isolate;margin:16px 0 34px}
@@ -212,3 +212,11 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 @media(max-width:750px){.strip-motion-inner{gap:9px;min-height:56px}.strip-title{display:none}.ticker-group{gap:16px;padding-right:16px}.ticker-group>a,.ticker-group>span{font-size:12px}.ticker-pause{width:29px;height:29px}.flow-timeline{display:grid;grid-template-columns:1fr;gap:24px;margin:10px 0 20px}.flow-timeline article{display:grid;grid-template-columns:53px minmax(0,1fr);align-items:start;text-align:left;gap:16px;padding:0 4px}.flow-timeline .flow-track{left:30px;right:auto;top:26px;width:3px;bottom:26px;height:auto}.flow-timeline .flow-fill{transform:scaleY(1);transform-origin:center top}.flow-timeline.is-animating .flow-fill{animation-name:flow-connect-mobile}.flow-node{width:53px;height:53px;margin:0;border-radius:13px}.flow-copy{padding:3px 0}.flow-copy h3{font-size:20px;margin:0 0 5px}.flow-copy p{margin:0;font-size:13.5px;max-width:none}.product-stat-strip{margin-top:24px}.product-stat{flex-direction:column;gap:6px;align-items:center;text-align:center;padding:15px 6px}.product-stat>b{font-size:35px}.product-stat>span:not(.sr-only){font-size:11.5px}.software-tour{padding:56px 0}.tour-heading{display:block;margin-bottom:23px}.tour-heading h2{font-size:clamp(33px,8vw,48px)}.tour-heading>p{margin-top:15px;font-size:15px;max-width:none}.tour-shell{grid-template-columns:1fr;padding:9px;border-radius:15px;gap:9px}.tour-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0}.tour-option{min-height:64px;grid-template-columns:29px minmax(0,1fr);gap:7px;padding:9px;border-radius:9px}.tour-icon{width:29px;height:29px;font-size:15px;border-radius:7px}.tour-option strong{font-size:12px}.tour-option small,.tour-arrow{display:none}.tour-navigation{grid-column:1/-1;padding:3px 2px}.tour-display{padding:7px;border-radius:10px}.tour-window-top{padding:8px;gap:6px;font-size:10px}.tour-window-top>span:last-child{font-size:8px}.tour-window-dots{gap:3px}.tour-window-dots i{width:5px;height:5px}.tour-caption{padding:12px 3px 5px}.tour-caption p{font-size:12px}#tour-feature-link{font-size:12px}}
 @keyframes flow-connect-mobile{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none!important;will-change:auto}.ticker-window{overflow-x:auto;mask-image:none;scrollbar-width:thin}.ticker-pause,#tour-pause{display:none}.ticker-group[aria-hidden=true]{display:none}.flow-timeline.is-animating .flow-fill,.flow-timeline.is-animating .flow-node,.flow-timeline.is-animating .flow-copy,.tour-shell.is-playing .tour-duration{animation:none!important}.tour-option{transition:none}}
+
+/* Continuous full-width strip; both tracks always have an equal length. */
+.motion-strip .strip-motion-inner{width:100%;margin:0;gap:0;min-height:64px}
+.motion-strip .ticker-window{width:100%;mask-image:none;overflow:hidden}
+.motion-strip .ticker-track{animation:vetro-ticker 33s linear infinite;animation-play-state:running!important}
+.motion-strip .ticker-group{min-width:100vw;justify-content:space-around;gap:28px;padding:0 28px 0 0}
+@media(max-width:750px){.motion-strip .strip-motion-inner{min-height:56px}.motion-strip .ticker-group{gap:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){.motion-strip .ticker-track{animation:none!important}.motion-strip .ticker-window{overflow-x:auto}.motion-strip .ticker-group{min-width:0}}
