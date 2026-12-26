@@ -77,7 +77,7 @@ stage.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.altKey)return;e.preventDefa
 const onMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 if("IntersectionObserver" in window&&!onMotion.matches){
  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.animate([{opacity:.48,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}],{duration:420,easing:"ease-out"});observer.unobserve(entry.target)}}},{threshold:.2});
- $$(".workflow-grid article,.features article,.plan").forEach(el=>observer.observe(el));
+ $$(".features article,.plan").forEach(el=>observer.observe(el));
 }
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("open")){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.focus()}});
 

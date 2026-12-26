@@ -48,3 +48,6 @@ Prova Enterprise: 14 giorni dall'attivazione, nessuna carta, nessun rinnovo auto
 
 ### v0.5 — Schermate reali
 Catture dell’interfaccia del software dal codice originale, con dataset dimostrativo isolato. Nessun video e nessun dato di clienti effettivi.
+
+### v0.6 — Presentazione dinamica
+Tour interattivo delle schermate originali, nastro scorrevole, timeline di lavoro animata e contatori basati su informazioni effettive del software. Supporto alla preferenza di movimento ridotto.
