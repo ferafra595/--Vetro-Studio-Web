@@ -14,6 +14,7 @@ $$("[data-billing]").forEach(b=>b.addEventListener("click",()=>{
 const tabs=$$('[role=tab]');
 function selectTab(tab,focus=false){tabs.forEach(t=>{const selected=t===tab;t.setAttribute("aria-selected",String(selected));t.tabIndex=selected?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!selected});if(focus)tab.focus()}
 tabs.forEach((t,index)=>{t.addEventListener("click",()=>selectTab(t));t.addEventListener("keydown",e=>{let i;if(e.key==="ArrowRight")i=(index+1)%tabs.length;else if(e.key==="ArrowLeft")i=(index+tabs.length-1)%tabs.length;else if(e.key==="Home")i=0;else if(e.key==="End")i=tabs.length-1;else return;e.preventDefault();selectTab(tabs[i],true)})});
+$$("[data-preview]").forEach(link=>link.addEventListener("click",()=>selectTab(document.getElementById(link.dataset.preview))));
 const dialog=$("#request-dialog"),form=$("#request-form"),status=$("#form-status"),privacy=$("#privacy-dialog");
 let intent="trial",busy=false;
 const descriptions={
