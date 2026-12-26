@@ -85,3 +85,19 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classLi
 const linkIntent=new URLSearchParams(location.search);
 if(["trial","demo"].includes(linkIntent.get("request"))){const target=document.querySelector('[data-request="'+linkIntent.get("request")+'"]');if(target)target.click()}
 else if(linkIntent.get("info")==="privacy")privacy.showModal();
+
+// Optional plan comparison filter, retaining group headers only where relevant.
+const diffToggle = $("#compare-differences");
+if (diffToggle) {
+ diffToggle.addEventListener("change", () => {
+  const differencesOnly = diffToggle.checked;
+  $$(".compare-group").forEach(group => {
+   let visible = 0;
+   group.querySelectorAll(".compare-row").forEach(row => {
+    row.hidden = differencesOnly && row.dataset.common === "true";
+    if (!row.hidden) visible++;
+   });
+   group.hidden = visible === 0;
+  });
+ });
+}
