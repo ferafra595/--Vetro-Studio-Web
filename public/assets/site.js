@@ -9,7 +9,13 @@ $$("nav a").forEach(a=>a.addEventListener("click",()=>{menu.setAttribute("aria-e
 let billing="monthly";
 $$("[data-billing]").forEach(b=>b.addEventListener("click",()=>{
  billing=b.dataset.billing;$$("[data-billing]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
- $$(".price").forEach(p=>{p.replaceChildren(document.createTextNode("€"+p.dataset[billing]));const small=document.createElement("small");small.textContent=billing==="monthly"?"/mese":"/anno";p.append(small)});
+ $$(".price").forEach(p=>{
+  const monthly=Number(p.dataset.monthly),yearly=Number(p.dataset.yearly),original=monthly*12,saving=original-yearly;
+  const euros=n=>"€"+new Intl.NumberFormat("it-IT",{maximumFractionDigits:0,useGrouping:"always"}).format(n);
+  p.replaceChildren(document.createTextNode(euros(billing==="monthly"?monthly:yearly)));const small=document.createElement("small");small.textContent=billing==="monthly"?"/mese":"/anno";p.append(small);
+  const info=p.nextElementSibling;info.hidden=billing!=="yearly";info.replaceChildren();
+  if(billing==="yearly"){const old=document.createElement("del");old.textContent=euros(original)+"/anno";const badge=document.createElement("span");badge.className="discount-tag";badge.textContent="−"+new Intl.NumberFormat("it-IT",{maximumFractionDigits:1}).format(saving/original*100)+"%";const row=document.createElement("div");row.className="saving-row";row.append(old,badge);const text=document.createElement("strong");text.textContent="Risparmi "+euros(saving)+" all’anno";info.append(row,text)}
+ });
 }));
 const tabs=$$('[role=tab]');
 function selectTab(tab,focus=false){tabs.forEach(t=>{const selected=t===tab;t.setAttribute("aria-selected",String(selected));t.tabIndex=selected?0:-1;document.getElementById(t.getAttribute("aria-controls")).hidden=!selected});if(focus)tab.focus()}
@@ -40,42 +46,6 @@ form.addEventListener("submit",async e=>{
  finally{busy=false;submit.textContent="Invia richiesta"}
 });
 // Original technical illustrations, not screenshots of the live application.
-function glass(canvas,angle=0,finish="clear"){
- const c=canvas.getContext("2d"),W=canvas.width,H=canvas.height;c.clearRect(0,0,W,H);
- const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#eef5f2");bg.addColorStop(1,"#dbe9e6");c.fillStyle=bg;c.fillRect(0,0,W,H);
- const yaw=(45+angle)*Math.PI/180,cs=Math.cos(yaw),sn=Math.sin(yaw),scale=Math.min(W/1000,H/650)*1.12;
- const center=[250,215,100],ox=W*.52,oy=H*.49;
- const P=([x,y,z])=>{x-=center[0];y-=center[1];z-=center[2];return [ox+(x*cs-z*sn)*scale,oy+((x*sn+z*cs)*.38-y*.94)*scale]};
- const depth=([x,y,z])=>x*sn+z*cs+y*.23;
- function line(a,b,color,width=1){c.beginPath();c.moveTo(...P(a));c.lineTo(...P(b));c.strokeStyle=color;c.lineWidth=width*scale;c.stroke()}
- function poly(points,fill,stroke="#7f9b98",width=1.1){c.beginPath();points.map(P).forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=width*scale;c.stroke()}}
- // ground grid, behind the object
- for(let i=-400;i<=900;i+=55){line([i,-25,-400],[i,-25,650],"#a4bfba30");line([-400,-25,i],[850,-25,i],"#a4bfba30")}
- const n=7,L=75,R=48,Z=245,T=26,faces=[];
- function face(points,fill,stroke,width){faces.push({points,fill,stroke,width,d:points.reduce((a,p)=>a+depth(p),0)/points.length})}
- // concrete cantilever treads: separate solid slabs, not an opaque wedge.
- for(let i=0;i<n;i++){const a=i*L,b=a+L+4,y=i*R+R,z=Z;
-  face([[a,y,0],[b,y,0],[b,y,z],[a,y,z]],"#f2f4ee","#a8b7b2",1);
-  face([[a,y,z],[b,y,z],[b,y-T,z],[a,y-T,z]],"#b8c5c2","#95a7a3",1);
-  face([[b,y,0],[b,y,z],[b,y-T,z],[b,y-T,0]],"#aab9b6","#95a7a3",1);
- }
- faces.sort((a,b)=>a.d-b.d);for(const f of faces)poly(f.points,f.fill,f.stroke,f.width);
- // glass panel sides and fittings. Colour control changes material appearance.
- const fills={clear:["#d2fff482","#48cabc44","#38a79e84"],smoke:["#627e859c","#3854598c","#35575b"],satin:["#f0faf4dc","#d4e5e0dc","#8bb3ac"]};
- const [light,dark,edge]=fills[finish]||fills.clear;
- const glassFaces=[];
- for(let j=0;j<3;j++){const a=j*175,b=Math.min((j+1)*175-7,n*L),y1=a/L*R+42,y2=b/L*R+42,h=188,z=Z+5;
- const pts=[[a,y1,z],[b,y2,z],[b,y2+h,z],[a,y1+h,z]];
- glassFaces.push({a,b,y1,y2,h,z,pts,d:depth([(a+b)/2,(y1+y2+h)/2,z])})}
- glassFaces.sort((a,b)=>a.d-b.d).forEach(({a,b,y1,y2,h,z,pts})=>{
-  const fill=c.createLinearGradient(W*.24,H*.20,W*.8,H*.85);fill.addColorStop(0,light);fill.addColorStop(1,dark);
-  poly(pts,fill,edge,2);line([a+5,y1+h-6,z],[b-5,y2+h-6,z],"#ffffffaa",2);
-  for(const x of [a+22,b-20]){const pt=P([x,x/L*R+67,z+2]);const r=5*scale;c.beginPath();c.arc(...pt,r,0,Math.PI*2);c.fillStyle="#577279";c.fill();c.strokeStyle="#f1faf8";c.lineWidth=1.2*scale;c.stroke()}
- });
- // reference axes and subdued technical measurement.
- c.fillStyle="#517b74";c.font=`${13*scale}px Arial`;c.fillText("X",W*.87,H*.91);c.fillText("Y",W*.08,H*.16);
- c.strokeStyle="#718d8a";c.lineWidth=1;c.beginPath();c.moveTo(W*.10,H*.86);c.lineTo(W*.10,H*.78);c.moveTo(W*.10,H*.86);c.lineTo(W*.18,H*.86);c.stroke();
-}
 function cad(canvas){
  const c=canvas.getContext("2d"),w=canvas.width,h=canvas.height;c.fillStyle="#eaf3f2";c.fillRect(0,0,w,h);c.lineWidth=1;
  for(let i=0;i<w;i+=25){c.strokeStyle="#cddedc";c.beginPath();c.moveTo(i,0);c.lineTo(i,h);c.stroke()}
@@ -85,11 +55,25 @@ function cad(canvas){
  c.strokeStyle="#527d7c";c.lineWidth=1.5;c.beginPath();c.moveTo(195,440);c.lineTo(195,485);c.lineTo(705,485);c.lineTo(705,440);c.moveTo(185,485);c.lineTo(205,485);c.moveTo(695,485);c.lineTo(715,485);c.stroke();
  c.fillStyle="#375d5e";c.font="20px Arial";c.textAlign="center";c.fillText("1200 mm",450,512);c.fillText("Ø 20",245,410);c.fillText("Ø 20",655,410);c.font="15px Arial";c.textAlign="left";c.fillText("P1",165,437);c.fillText("P2",712,437);c.fillText("P3",712,125);c.fillText("P4",162,216);
 }
-glass($("#glass-model"));glass($("#product-model"));cad($("#cad-model"));
+const heroStair=window.VetroStair.create($("#glass-model"),{yaw:24,pitch:29,zoom:1});
+const demoStair=window.VetroStair.create($("#product-model"),{yaw:24,pitch:29,zoom:1});
+cad($("#cad-model"));
 const rotation=$("#model-rotation"),material=$("#model-glass");
-const redraw=()=>glass($("#product-model"),Number(rotation.value),material.value);
-rotation.addEventListener("input",redraw);material.addEventListener("change",redraw);
-$("#model-reset").addEventListener("click",()=>{rotation.value="0";material.value="clear";redraw()});
+const viewButtons=$$("[data-view]");
+function syncView(name){viewButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===name)))}
+function setView(yaw,pitch,name){demoStair.set({yaw,pitch});rotation.value=String(Math.round(yaw));syncView(name)}
+rotation.addEventListener("input",()=>{demoStair.set({yaw:Number(rotation.value)});syncView("")});
+material.addEventListener("change",()=>demoStair.set({finish:material.value}));
+viewButtons.forEach(b=>b.addEventListener("click",()=>{const v={iso:[24,29],side:[0,0],front:[90,8]}[b.dataset.view];setView(v[0],v[1],b.dataset.view)}));
+$("#model-zoom-in").addEventListener("click",()=>demoStair.set({zoom:Math.min(1.7,demoStair.state.zoom+.12)}));
+$("#model-zoom-out").addEventListener("click",()=>demoStair.set({zoom:Math.max(.65,demoStair.state.zoom-.12)}));
+$("#model-reset").addEventListener("click",()=>{material.value="clear";demoStair.set({finish:"clear",zoom:1});setView(24,29,"iso")});
+const stage=$("#product-model");let drag=null;
+stage.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,yaw:demoStair.state.yaw,pitch:demoStair.state.pitch};stage.setPointerCapture(e.pointerId);stage.classList.add("dragging")});
+stage.addEventListener("pointermove",e=>{if(!drag)return;const yaw=((drag.yaw+(e.clientX-drag.x)*.5+540)%360)-180,pitch=Math.max(-8,Math.min(72,drag.pitch+(e.clientY-drag.y)*.3));demoStair.set({yaw,pitch});rotation.value=String(Math.round(yaw));syncView("")});
+function stopDrag(){drag=null;stage.classList.remove("dragging")}
+stage.addEventListener("pointerup",stopDrag);stage.addEventListener("pointercancel",stopDrag);stage.addEventListener("lostpointercapture",stopDrag);
+stage.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.altKey)return;e.preventDefault();demoStair.set({zoom:Math.max(.65,Math.min(1.7,demoStair.state.zoom-e.deltaY*.001))})},{passive:false});
 const onMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 if("IntersectionObserver" in window&&!onMotion.matches){
  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.animate([{opacity:.48,transform:"translateY(12px)"},{opacity:1,transform:"translateY(0)"}],{duration:420,easing:"ease-out"});observer.unobserve(entry.target)}}},{threshold:.2});

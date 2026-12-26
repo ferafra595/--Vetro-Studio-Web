@@ -1,6 +1,10 @@
-# Vetro Studio Web · 0.2.0
+# Vetro Studio Web · 0.3.0
 
 Sito commerciale indipendente del gestionale Vetro-Studio-3D. Non contiene chiavi Stripe, database, codice di autenticazione o dati dei clienti. Nessun checkout reale.
+
+## Aggiornamento 0.3.0
+
+Nuova scala architettonica illustrativa con tre vetri e rampa in cemento. Modello WebGL tridimensionale indipendente (fallback Canvas 3D) con 12 gradini, tre lastre, standoff, viste, rotazione e zoom; non esecutivo. Confronto annuale mostra prezzo originale su 12 mesi, risparmio in euro e sconto percentuale calcolato. Prezzi/API invariati.
 
 ## Aggiornamento 0.2.0
 
