@@ -1,0 +1,35 @@
+# Vetro Studio Web · 0.1.0
+
+Sito commerciale indipendente del gestionale Vetro-Studio-3D. Non contiene chiavi Stripe, database, codice di autenticazione o dati dei clienti. Nessun checkout reale.
+
+## GitHub e Cloudflare Pages
+
+1. Crea un repository GitHub denominato `Vetro-Studio-Web`.
+2. Estrai lo ZIP e carica **il contenuto**, non un'ulteriore cartella.
+3. In Cloudflare, crea un nuovo progetto **Pages** collegato al nuovo repository. Non collegare né modificare la Pages del gestionale.
+4. Branch di produzione: `main`. Framework: None. Comando build: lascia vuoto (oppure `npm run build`). Directory di output: `public`. Root directory: lascia vuota.
+5. La cartella `functions` è nella root del repository e contiene la Pages Function `/api/request`.
+6. Pubblica inizialmente sul dominio Pages di collaudo; il sito è predisposto per il futuro dominio vetrostudio.it, mentre l'app resterà separata.
+
+## Integrazione
+
+L'accesso punta all'indirizzo Pages del gestionale documentato nel repository Vetro-Studio-3D: https://vetro-studio-3d.pages.dev/.
+Le richieste dal sito sono inoltrate, via server, alla API esistente /api/signup-request. La prova usa mode=trial; gli abbonamenti mode=paid. La demo viene inoltrata come richiesta di contatto, con una nota esplicita “solo contatto, non attivare”, nello stesso registro richieste: il gestionale non dispone ancora di una modalità demo autonoma.
+L'amministratore riceve la richiesta e decide se attivare l'account. Non viene creato automaticamente nessun abbonamento.
+Per cambiare dominio aggiornare public/assets/config.js e impostare la variabile APP_ORIGIN nella nuova Pages. Non copiare segreti, D1 o R2.
+
+Prezzi e permessi ripresi da entitlements.js del gestionale: 49/99/149 EUR mensili e 490/990/1490 EUR annuali, IVA esclusa.
+Prova Enterprise: 14 giorni dall'attivazione, nessuna carta, nessun rinnovo automatico.
+
+## Prima della pubblicazione commerciale
+
+- Le schermate sono illustrazioni originali con dati fittizi, non screenshot del gestionale reale. Sostituirle con acquisizioni verificate.
+- Completare logo definitivo, informativa privacy dettagliata, titolare/contatti e termini contrattuali. Il robots.txt blocca l'indicizzazione in questa prima fase, ma non è un controllo di accesso; usare Cloudflare Access o una preview protetta durante il collaudo.
+- Configurare protezione anti-abuso (rate limit/WAF sulla funzione; honeypot già incluso). Verificare che il backend del gestionale protegga anche il suo endpoint pubblico.
+- Testare solo con dati fittizi. Verificare l'arrivo nel Super Admin e la classificazione demo. Non inviare dati reali finché privacy e accesso pubblico non sono pronti.
+- Collegare dominio definitivo; aggiornare appOrigin in configurazione e in APP_ORIGIN.
+- Stripe rimane Sandbox nel gestionale; nessuna integrazione di pagamento nel sito.
+
+## Test locali
+`npm test` verifica il proxy con risposte simulate, senza scrivere richieste reali.
+`python3 -m http.server 8080 --directory public` per vedere il frontend statico (il modulo necessita di Pages Functions).
