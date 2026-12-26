@@ -80,3 +80,8 @@ if("IntersectionObserver" in window&&!onMotion.matches){
  $$(".workflow-grid article,.features article,.plan").forEach(el=>observer.observe(el));
 }
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("open")){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.focus()}});
+
+// Richieste raggiungibili anche dalle pagine delle funzionalità.
+const linkIntent=new URLSearchParams(location.search);
+if(["trial","demo"].includes(linkIntent.get("request"))){const target=document.querySelector('[data-request="'+linkIntent.get("request")+'"]');if(target)target.click()}
+else if(linkIntent.get("info")==="privacy")privacy.showModal();
