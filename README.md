@@ -45,3 +45,6 @@ Prova Enterprise: 14 giorni dall'attivazione, nessuna carta, nessun rinnovo auto
 ## Test locali
 `npm test` verifica il proxy con risposte simulate, senza scrivere richieste reali.
 `python3 -m http.server 8080 --directory public` per vedere il frontend statico (il modulo necessita di Pages Functions).
+
+### v0.5 — Schermate reali
+Catture dell’interfaccia del software dal codice originale, con dataset dimostrativo isolato. Nessun video e nessun dato di clienti effettivi.

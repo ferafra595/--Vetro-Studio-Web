@@ -55,9 +55,9 @@ function cad(canvas){
  c.strokeStyle="#527d7c";c.lineWidth=1.5;c.beginPath();c.moveTo(195,440);c.lineTo(195,485);c.lineTo(705,485);c.lineTo(705,440);c.moveTo(185,485);c.lineTo(205,485);c.moveTo(695,485);c.lineTo(715,485);c.stroke();
  c.fillStyle="#375d5e";c.font="20px Arial";c.textAlign="center";c.fillText("1200 mm",450,512);c.fillText("Ø 20",245,410);c.fillText("Ø 20",655,410);c.font="15px Arial";c.textAlign="left";c.fillText("P1",165,437);c.fillText("P2",712,437);c.fillText("P3",712,125);c.fillText("P4",162,216);
 }
-const heroStair=window.VetroStair.create($("#glass-model"),{yaw:24,pitch:29,zoom:1});
+
 const demoStair=window.VetroStair.create($("#product-model"),{yaw:24,pitch:29,zoom:1});
-cad($("#cad-model"));
+if ($("#cad-model")) cad($("#cad-model"));
 const rotation=$("#model-rotation"),material=$("#model-glass");
 const viewButtons=$$("[data-view]");
 function syncView(name){viewButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===name)))}
