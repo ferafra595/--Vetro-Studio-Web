@@ -1,6 +1,10 @@
-# Vetro Studio Web · 0.1.0
+# Vetro Studio Web · 0.2.0
 
 Sito commerciale indipendente del gestionale Vetro-Studio-3D. Non contiene chiavi Stripe, database, codice di autenticazione o dati dei clienti. Nessun checkout reale.
+
+## Aggiornamento 0.2.0
+
+Homepage con immagine architettonica generata e modello illustrativo, percorso di lavoro, demo interattiva (rotazione e finiture), stile premium, CTA mobile e periodicità modificabile nel modulo. API, prezzi, ID piani e collegamento al gestionale invariati.
 
 ## GitHub e Cloudflare Pages
 
