@@ -1,4 +1,4 @@
-const DEFAULT_APP="https://vetro-studio-3d.pages.dev";
+const DEFAULT_APP="https://app.vetrostudio3d.com";
 const PLANS=new Set(["essential","professional-v2","enterprise-v2"]);
 const INTENTS=new Set(["trial","paid","demo"]);
 const response=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});

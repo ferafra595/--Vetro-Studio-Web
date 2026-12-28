@@ -25,10 +25,10 @@ Homepage con immagine architettonica generata e modello illustrativo, percorso d
 
 ## Integrazione
 
-L'accesso punta all'indirizzo Pages del gestionale documentato nel repository Vetro-Studio-3D: https://vetro-studio-3d.pages.dev/.
+L'accesso punta all'indirizzo Pages del gestionale documentato nel repository Vetro-Studio-3D: https://app.vetrostudio3d.com/.
 Le richieste dal sito sono inoltrate, via server, alla API esistente /api/signup-request. La prova usa mode=trial; gli abbonamenti mode=paid. La demo viene inoltrata come richiesta di contatto, con una nota esplicita “solo contatto, non attivare”, nello stesso registro richieste: il gestionale non dispone ancora di una modalità demo autonoma.
 L'amministratore riceve la richiesta e decide se attivare l'account. Non viene creato automaticamente nessun abbonamento.
-Per cambiare dominio aggiornare public/assets/config.js e impostare la variabile APP_ORIGIN nella nuova Pages. Non copiare segreti, D1 o R2.
+Il dominio ufficiale è configurato in public/assets/config.js e come fallback nella funzione /api/request. Se APP_ORIGIN è già impostata nel progetto Pages del sito, aggiornarla a https://app.vetrostudio3d.com. Non copiare segreti, D1 o R2.
 
 Prezzi e permessi ripresi da entitlements.js del gestionale: 49/99/149 EUR mensili e 490/990/1490 EUR annuali, IVA esclusa.
 Prova Enterprise: 14 giorni dall'attivazione, nessuna carta, nessun rinnovo automatico.
