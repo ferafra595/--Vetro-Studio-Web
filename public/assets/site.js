@@ -24,8 +24,8 @@ $$("[data-preview]").forEach(link=>link.addEventListener("click",()=>selectTab(d
 const dialog=$("#request-dialog"),form=$("#request-form"),status=$("#form-status"),privacy=$("#privacy-dialog");
 let intent="trial",busy=false;
 const descriptions={
- trial:["Richiedi la prova gratuita","Accesso Enterprise per 14 giorni dall'attivazione, senza carta e senza rinnovo automatico. Controlla la tua email per le istruzioni; se necessario il gestore ti contatterà."],
- paid:["Richiedi un abbonamento","Seleziona piano e periodicità. Riceverai per email le istruzioni per i prossimi passaggi; se necessario il gestore ti contatterà. Nessun addebito su questo sito."],
+ trial:["Richiedi la prova gratuita","Collaudo Sandbox: conferma la tua email, scegli una password e attiva 14 giorni di Enterprise. Nessuna carta, nessun rinnovo automatico. Usa solo dati di prova."],
+ paid:["Richiedi un abbonamento","Seleziona piano e periodicità, conferma la tua email e scegli una password. Completerai il pagamento tramite Stripe Sandbox, senza addebiti reali. Usa solo dati di prova."],
  demo:["Richiedi una demo","Richiedi una presentazione delle funzionalità di Vetro Studio. Il gestore ti contatterà per organizzarla."]
 };
 $$("[data-request]").forEach(b=>b.addEventListener("click",()=>{
@@ -41,7 +41,7 @@ form.addEventListener("submit",async e=>{
  try{
   const res=await fetch("/api/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
   const json=await res.json().catch(()=>({}));if(!res.ok||json.ok!==true)throw new Error(json.error||"Invio non riuscito. Riprova più tardi.");
-  status.textContent="Richiesta inviata correttamente. Controlla la tua email, anche nello spam, per i prossimi passaggi.";form.reset();
+  status.textContent=intent==="demo"?"Richiesta inviata correttamente. Controlla la tua email, anche nello spam, per i prossimi passaggi.":"Richiesta inviata. Controlla la tua email e lo spam per il link di attivazione. Se hai già un account, accedi invece al gestionale.";form.reset();
  }catch(err){status.className="error";status.textContent=err.message;submit.disabled=false}
  finally{busy=false;submit.textContent="Invia richiesta"}
 });
