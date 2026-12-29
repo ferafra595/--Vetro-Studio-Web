@@ -25,7 +25,7 @@ const dialog=$("#request-dialog"),form=$("#request-form"),status=$("#form-status
 let intent="trial",busy=false;
 const descriptions={
  trial:["Richiedi la prova gratuita","Accesso Enterprise per 14 giorni dall'attivazione, senza carta e senza rinnovo automatico. Controlla la tua email per le istruzioni; se necessario il gestore ti contatterà."],
- paid:["Richiedi un abbonamento","Il gestore valuterà la richiesta di attivazione. Non verrà effettuato alcun addebito su questo sito."],
+ paid:["Richiedi un abbonamento","Seleziona piano e periodicità. Riceverai per email le istruzioni per i prossimi passaggi; se necessario il gestore ti contatterà. Nessun addebito su questo sito."],
  demo:["Richiedi una demo","Richiedi una presentazione delle funzionalità di Vetro Studio. Il gestore ti contatterà per organizzarla."]
 };
 $$("[data-request]").forEach(b=>b.addEventListener("click",()=>{
