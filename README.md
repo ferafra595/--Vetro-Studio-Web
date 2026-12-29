@@ -51,3 +51,13 @@ Catture dell’interfaccia del software dal codice originale, con dataset dimost
 
 ### v0.6 — Presentazione dinamica
 Tour interattivo delle schermate originali, nastro scorrevole, timeline di lavoro animata e contatori basati su informazioni effettive del software. Supporto alla preferenza di movimento ridotto.
+
+
+### v0.6.4 — Collegamento del percorso di prova
+Il proxy invia esplicitamente tipo trial/demo/paid, sorgente web e periodicità
+al gestionale; limita il JSON a 6000 byte durante la lettura. Il tipo demo
+rimane esclusivamente contatto commerciale, il pagamento resta una richiesta.
+Il nuovo percorso di attivazione per email è in collaudo nel gestionale,
+abilitato solo per l'indirizzo pilota configurato lì. Nessun segreto o
+pagamento viene aggiunto al sito commerciale. Per gli altri indirizzi
+resta l'approvazione manuale del Super Admin.
